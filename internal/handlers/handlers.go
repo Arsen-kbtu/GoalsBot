@@ -408,6 +408,11 @@ func (h *BotHandler) handleCallbackQuery(query *tgbotapi.CallbackQuery) {
 			return
 		}
 
+		if int64(goal.UserID) != query.From.ID {
+			h.answerCallback(query, "❌ Только владелец цели может отправить доказательство")
+			return
+		}
+
 		h.userStates[query.From.ID] = &UserState{
 			Step:     "awaiting_proof",
 			GoalData: goal,
