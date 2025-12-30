@@ -361,7 +361,7 @@ func (h *BotHandler) handleChatGoals(message *tgbotapi.Message) {
 }
 
 func (h *BotHandler) handleStats(message *tgbotapi.Message, user *models.User) {
-	stats, err := h.service.GetUserStats(user.ID)
+	stats, err := h.service.GetUserStats(user.ID, user.TgID)
 	if err != nil {
 		msg := tgbotapi.NewMessage(message.Chat.ID, fmt.Sprintf("❌ Ошибка: %v", err))
 		h.bot.Send(msg)
@@ -407,8 +407,12 @@ func (h *BotHandler) handleCallbackQuery(query *tgbotapi.CallbackQuery) {
 			h.answerCallback(query, "❌ Цель не найдена")
 			return
 		}
-
-		if int64(goal.UserID) != query.From.ID {
+		Id, err := h.service.GetID(query.From.ID)
+		if err != nil {
+			h.answerCallback(query, "❌ Ошибка получения данных пользователя")
+			return
+		}
+		if int64(goal.UserID) != Id {
 			h.answerCallback(query, "❌ Только владелец цели может отправить доказательство")
 			return
 		}

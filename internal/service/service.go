@@ -203,8 +203,8 @@ func (s *Service) CheckExpiredGoals() error {
 }
 
 // GetUserStats returns user statistics
-func (s *Service) GetUserStats(userID int) (string, error) {
-	user, err := s.repo.GetOrCreateUser(int64(userID), "")
+func (s *Service) GetUserStats(userID int, tgID int64) (string, error) {
+	user, err := s.repo.GetOrCreateUser(tgID, "")
 	if err != nil {
 		return "", err
 	}
@@ -240,4 +240,8 @@ func (s *Service) GetOrCreateUser(tgID int64, username string) (*models.User, er
 
 func (s *Service) GetUserByID(userID int64) (*models.User, error) {
 	return s.repo.GetUserByID(userID)
+}
+
+func (s *Service) GetID(userID int64) (int64, error) {
+	return s.repo.GetID(userID)
 }

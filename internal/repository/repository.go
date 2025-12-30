@@ -227,3 +227,15 @@ func (r *Repository) GetUserByID(id int64) (*models.User, error) {
 	}
 	return &user, nil
 }
+
+func (r *Repository) GetID(tgid int64) (int64, error) {
+	var ID int64
+	err := r.db.QueryRow(`
+		SELECT id 
+		FROM users WHERE tg_id = $1
+	`, tgid).Scan(&ID)
+	if err != nil {
+		return 0, err
+	}
+	return ID, nil
+}
